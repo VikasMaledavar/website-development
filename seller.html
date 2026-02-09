@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Become a Seller - Amazon Clone</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-top">
+            <div class="container">
+                <div class="header-left">
+                    <h1 class="logo"><a href="index.html">amazon</a></h1>
+                </div>
+                <div class="header-middle">
+                    <h2 class="seller-title">Become a Seller</h2>
+                </div>
+                <div class="header-right">
+                    <div class="header-item">
+                        <a href="index.html" class="header-link">Back to Shopping</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container seller-container">
+        <div class="seller-content">
+            <!-- Why Sell Section -->
+            <section class="why-sell">
+                <h2>Why Sell on Amazon?</h2>
+                <div class="benefits">
+                    <div class="benefit-card">
+                        <h3>Million Customers</h3>
+                        <p>Reach millions of active customers looking for products</p>
+                    </div>
+                    <div class="benefit-card">
+                        <h3>Easy to Start</h3>
+                        <p>Simple registration process and tools to manage your business</p>
+                    </div>
+                    <div class="benefit-card">
+                        <h3>Secure Payments</h3>
+                        <p>Fast and secure payment processing for all your sales</p>
+                    </div>
+                    <div class="benefit-card">
+                        <h3>24/7 Support</h3>
+                        <p>Dedicated seller support team available anytime</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Commission Plans -->
+            <section class="commission-section">
+                <h2>Commission Plans</h2>
+                <table class="commission-table">
+                    <thead>
+                        <tr>
+                            <th>Plan Name</th>
+                            <th>Monthly Fee</th>
+                            <th>Commission %</th>
+                            <th>Best For</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Starter</td>
+                            <td>Free</td>
+                            <td>15%</td>
+                            <td>New Sellers</td>
+                        </tr>
+                        <tr>
+                            <td>Professional</td>
+                            <td>$39.99/month</td>
+                            <td>8%</td>
+                            <td>Growing Sellers</td>
+                        </tr>
+                        <tr>
+                            <td>Enterprise</td>
+                            <td>Custom</td>
+                            <td>5%</td>
+                            <td>High Volume Sellers</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- Registration Form -->
+            <section class="registration-section">
+                <h2>Register as a Seller</h2>
+                <form class="seller-form" action="#" method="POST" onsubmit="handleSellerRegistration(event)">
+                    <div class="form-group">
+                        <label for="seller-name">Business Name *</label>
+                        <input type="text" id="seller-name" name="seller_name" required placeholder="Enter your business name">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="seller-email">Email Address *</label>
+                        <input type="email" id="seller-email" name="seller_email" required placeholder="Enter your email">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="seller-phone">Phone Number *</label>
+                        <input type="tel" id="seller-phone" name="seller_phone" required placeholder="Enter your phone number">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="seller-address">Business Address *</label>
+                        <input type="text" id="seller-address" name="seller_address" required placeholder="Enter your business address">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="seller-category">Primary Product Category *</label>
+                        <select id="seller-category" name="seller_category" required>
+                            <option value="">Select a category</option>
+                            <option value="electronics">Electronics</option>
+                            <option value="fashion">Fashion</option>
+                            <option value="books">Books</option>
+                            <option value="home">Home & Kitchen</option>
+                            <option value="sports">Sports</option>
+                            <option value="toys">Toys & Games</option>
+                        </select>
+                        <div class="category-image-wrap">
+                            <img id="categoryImage" src="https://via.placeholder.com/800x450?text=Select+a+category" alt="Selected category image" class="category-image" style="max-width:100%;height:auto;border-radius:8px;margin-top:8px;">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="seller-plan">Select a Plan *</label>
+                        <select id="seller-plan" name="seller_plan" required>
+                            <option value="">Choose a plan</option>
+                            <option value="starter">Starter (Free)</option>
+                            <option value="professional">Professional ($39.99/month)</option>
+                            <option value="enterprise">Enterprise (Custom Pricing)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="seller-products">Number of Products to Sell *</label>
+                        <input type="number" id="seller-products" name="seller_products" required min="1" placeholder="Enter estimated number of products">
+                    </div>
+
+                    <div class="form-group">
+                        <input type="checkbox" id="seller-terms" name="seller_terms" required>
+                        <label for="seller-terms">I agree to the Seller Agreement and Privacy Policy *</label>
+                    </div>
+
+                    <button type="submit" class="submit-btn">Register as Seller</button>
+                </form>
+                <p id="registrationMessage" class="registration-message"></p>
+            </section>
+        </div>
+    </main>
+
+
+
+    <!-- Footer - modern, responsive (same as main site) -->
+    <footer class="site-footer">
+        <div class="container footer-top">
+            <div class="footer-brand">
+                <h3 class="logo">amazon</h3>
+                <p class="brand-desc">Sell to millions of customers. Easy setup, secure payments, and support.</p>
+                <div class="payments">
+                    <button class="payment-btn" onclick="selectPaymentMethod('visa')">
+                        <img src="images/visa.svg" alt="visa">
+                    </button>
+                    <button class="payment-btn" onclick="selectPaymentMethod('mastercard')">
+                        <img src="images/mc.svg" alt="mastercard">
+                    </button>
+                    <button class="payment-btn" onclick="selectPaymentMethod('paypal')">
+                        <img src="images/pp.svg" alt="paypal">
+                    </button>
+                </div>
+            </div>
+
+            <div class="footer-links">
+                <div>
+                    <h4>Resources</h4>
+                    <ul>
+                        <li><a href="#">Selling Guide</a></li>
+                        <li><a href="#">Seller Tools</a></li>
+                        <li><a href="#">Seller Support</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a href="#">About</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">Blog</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Legal</h4>
+                    <ul>
+                        <li><a href="#">Terms</a></li>
+                        <li><a href="#">Privacy</a></li>
+                        <li><a href="#">Cookies</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-newsletter">
+                <h4>Contact Sales</h4>
+                <p>Want to grow faster? Get seller onboarding updates.</p>
+                <form id="newsletterFormSeller" onsubmit="subscribeNewsletter(event)">
+                    <input type="email" id="newsletterEmailSeller" placeholder="Enter your email" required>
+                    <button type="submit" class="subscribe-btn">Notify me</button>
+                </form>
+                <div class="socials">
+                    <a href="#">🔵</a>
+                    <a href="#">🔷</a>
+                    <a href="#">🔴</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="container footer-bottom">
+            <p class="copyright">&copy; 2026 Amazon Clone. All rights reserved.</p>
+            <button id="backToTopSeller" class="back-to-top" onclick="backToTop()">Back to top</button>
+        </div>
+    </footer>
+
+    <!-- Floating back button (goes to previous page) -->
+    <button class="page-back-btn" onclick="history.back()" aria-label="Go back">Back</button>
+
+    <script src="script.js"></script>
+</body>
+</html>
